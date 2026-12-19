@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gudang Blok – Berbagi Shader & Mod Minecraft</title>
+<meta name="description" content="Daftar shader dan mod Minecraft buatan komunitas. Cari, filter, dan unduh.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#8b6b4a;--panel:#c6c6c6;--hi:#fff;--lo:#555;--edge:#1c1c1c;--slot:#8b8b8b;--text:#1c1c1c;--muted:#4a4a4a;--accent:#3f8f2f;--ink:#fff;--lapis:#2a4fa8;--warn:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#3a2d20;--panel:#3b3b3b;--hi:#6a6a6a;--lo:#171717;--edge:#000;--slot:#2a2a2a;--text:#ececec;--muted:#b5b5b5;--accent:#5fb14a;--ink:#0c1f08;--lapis:#7d9cf0;--warn:#ff8a80}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;background-image:linear-gradient(45deg,rgba(0,0,0,.08) 25%,transparent 25%,transparent 75%,rgba(0,0,0,.08) 75%),linear-gradient(45deg,rgba(0,0,0,.08) 25%,transparent 25%,transparent 75%,rgba(0,0,0,.08) 75%);background-size:48px 48px;background-position:0 0,24px 24px}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:Silkscreen,"Courier New",monospace;font-weight:700;line-height:1.15;margin:0}
+.panel{background:var(--panel);border:3px solid var(--edge);box-shadow:inset 3px 3px 0 var(--hi),inset -3px -3px 0 var(--lo)}
+.slot{background:var(--slot);border:3px solid var(--edge);box-shadow:inset 3px 3px 0 var(--lo),inset -3px -3px 0 var(--hi)}
+header.panel{padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(22px,5vw,34px)}
+header p{margin:6px 0 0;color:var(--muted);max-width:44ch}
+.btn{font-family:Silkscreen,monospace;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);background:var(--accent);border:3px solid var(--edge);padding:9px 14px;text-decoration:none;display:inline-block;box-shadow:inset 3px 3px 0 rgba(255,255,255,.45),inset -3px -3px 0 rgba(0,0,0,.35)}
+.btn.alt{background:var(--panel);color:var(--text);box-shadow:inset 3px 3px 0 var(--hi),inset -3px -3px 0 var(--lo)}
+:focus-visible{outline:3px solid var(--lapis);outline-offset:2px}
+.bar{margin-top:14px;padding:14px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select,textarea{font:inherit;color:var(--text);background:var(--slot);border:3px solid var(--edge);padding:9px 10px;min-width:0;box-shadow:inset 3px 3px 0 var(--lo)}
+#q{flex:1 1 220px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:Silkscreen,monospace;font-weight:700;font-size:13px;cursor:pointer;color:var(--text);background:var(--panel);border:3px solid var(--edge);padding:7px 12px;box-shadow:inset 3px 3px 0 var(--hi),inset -3px -3px 0 var(--lo)}
+.chip[aria-pressed="true"]{background:var(--lapis);color:#fff;box-shadow:inset 3px 3px 0 rgba(0,0,0,.35),inset -3px -3px 0 rgba(255,255,255,.25)}
+.count{margin:14px 2px 8px;color:#fff;text-shadow:1px 1px 0 #000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{padding:12px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;gap:12px}
+.thumb{flex:none;width:76px;height:76px;overflow:hidden}
+.thumb svg,.thumb img{display:block;width:100%;height:100%}
+.thumb img{object-fit:cover}
+.thumb svg{image-rendering:pixelated}
+.card h3{font-size:16px;overflow-wrap:anywhere}
+.by{color:var(--muted);font-size:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12.5px;font-weight:700;padding:1px 7px;border:2px solid var(--edge);background:var(--slot);color:var(--text)}
+.tag.shader{background:#e6c34a;color:#1c1c1c}.tag.mod{background:#6fa8ff;color:#1c1c1c}
+.desc{margin:0;font-size:15px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.stats{font-size:14px;color:var(--muted)}
+.empty{padding:28px;text-align:center}
+.empty p{margin:8px 0 0;color:var(--muted)}
+dialog{padding:0;border:0;background:none;max-width:min(520px,94vw);width:100%;color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog form{padding:18px;display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--warn);font-weight:700;margin:0;min-height:1.4em}
+.hint{margin:0;font-size:14px;color:var(--muted)}
+.toast{max-width:90vw;text-align:center;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 16px;font-family:Silkscreen,monospace;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{color:#fff;text-shadow:1px 1px 0 #000;text-align:center;padding:22px 0 8px;font-size:14px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="panel">
+    <div>
+      <h1>Gudang Blok</h1>
+      <p>Shader dan mod Minecraft pilihan komunitas. Cari, lalu unduh lewat tautan di kartu.</p>
+    </div>
+    <button class="btn" id="open" hidden>Tambah karya</button>
+  </header>
+
+  <section class="panel bar" aria-label="Pencarian dan filter">
+    <div class="row">
+      <input id="q" type="search" placeholder="Cari nama, pembuat, atau kata kunci" aria-label="Cari">
+      <select id="loader" aria-label="Loader"></select>
+      <select id="sort" aria-label="Urutkan"><option value="new">Terbaru</option><option value="az">Nama A–Z</option></select>
+    </div>
+    <div class="chips" id="types" role="group" aria-label="Jenis"></div>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <main class="grid" id="grid"></main>
+  <footer>Hanya bagikan karya milikmu atau yang izin pembuatnya jelas.</footer>
+</div>
+
+<dialog id="dlg">
+  <form class="panel" id="form" method="dialog" novalidate>
+    <h2 style="font-size:20px">Tambah karya</h2>
+    <p class="hint">Isi form, lalu salin barisnya dan tempel ke daftar KARYA di berkas situs ini.</p>
+    <label>Nama<input name="name" maxlength="50" required></label>
+    <div class="two">
+      <label>Jenis<select name="type"><option value="shader">Shader</option><option value="mod">Mod</option></select></label>
+      <label>Loader<select name="loader"></select></label>
+    </div>
+    <div class="two">
+      <label>Versi Minecraft<input name="mc" placeholder="contoh: 1.21.4" maxlength="12" required></label>
+      <label>Pembuat<input name="author" maxlength="30" required></label>
+    </div>
+    <label>Deskripsi singkat<textarea name="desc" rows="3" maxlength="160" required></textarea></label>
+    <label>Tautan unduhan (https://)<input name="url" type="url" placeholder="https://" required></label>
+    <label>Tautan gambar pratinjau (opsional)<input name="img" type="url" placeholder="https://"></label>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn alt" type="button" id="cancel">Tutup</button>
+      <button class="btn" type="submit">Buat baris</button>
+    </div>
+    <label id="outwrap" hidden>Baris untuk ditempel<textarea id="out" rows="4" readonly></textarea></label>
+  </form>
+</dialog>
+<div class="toast panel" id="toast" role="status"></div>
+
+<script>
+/* ===== DAFTAR KARYA =====
+   Tambah karya dengan menempel satu baris di dalam tanda [ ] di bawah ini.
+   Cara paling mudah: buka alamat situsmu dengan tambahan #admin, tekan "Tambah karya",
+   isi form, lalu salin baris yang dihasilkan ke sini.
+   Contoh satu baris:
+   {"name":"Nama karya","type":"shader","loader":"Iris","mc":"1.21.4","author":"Kamu","desc":"Deskripsi singkat.","url":"https://contoh.com/unduh","img":"","t":"2026-12-19"},
+*/
+const KARYA=[
+
+];
+/* ===== SELESAI ===== */
+
+const LOADERS=["Fabric","Forge","NeoForge","Iris","OptiFine","Semua loader"];
+const $=s=>document.querySelector(s);
+let type="all",extra=[];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isHttps=u=>/^https:\/\//.test(u||"");
+function rnd(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%1000)/1000}}
+function thumb(it){
+  const r=rnd(it.name+it.type),hue=Math.floor(r()*360),n=8;let out="";
+  for(let y=0;y<n;y++)for(let x=0;x<n/2;x++){
+    const l=it.type==="shader"?35+r()*40:25+r()*30,s=it.type==="shader"?60:35,c=`hsl(${hue+y*6},${s}%,${l}%)`;
+    out+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/><rect x="${n-1-x}" y="${y}" width="1" height="1" fill="${c}"/>`;
+  }
+  return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true">${out}</svg>`;
+}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("on"),2500)}
+function render(){
+  const q=$("#q").value.trim().toLowerCase(),ld=$("#loader").value,so=$("#sort").value;
+  const list=KARYA.concat(extra).filter(i=>(type==="all"||i.type===type)&&(ld==="Semua loader"||i.loader===ld)&&(!q||(i.name+" "+i.author+" "+i.desc+" "+i.mc).toLowerCase().includes(q)));
+  list.sort((a,b)=>so==="az"?String(a.name).localeCompare(String(b.name)):(Date.parse(b.t)||0)-(Date.parse(a.t)||0));
+  $("#count").textContent=list.length+" karya ditemukan";
+  const g=$("#grid");
+  if(!list.length){g.innerHTML=`<div class="panel empty" style="grid-column:1/-1"><h3>Belum ada karya</h3><p>Coba ubah pencarian atau filter.</p></div>`;return}
+  g.innerHTML=list.map(i=>`<article class="panel card">
+    <div class="top"><div class="thumb slot">${isHttps(i.img)?`<img src="${esc(i.img)}" alt="" loading="lazy">`:thumb(i)}</div>
+      <div><h3>${esc(i.name)}</h3><div class="by">oleh ${esc(i.author)}</div>
+      <div class="tags"><span class="tag ${i.type==="shader"?"shader":"mod"}">${i.type==="shader"?"Shader":"Mod"}</span><span class="tag">${esc(i.loader)}</span><span class="tag">${esc(i.mc)}</span></div></div></div>
+    <p class="desc">${esc(i.desc)}</p>
+    <div class="foot"><span class="stats">${i.t&&Date.parse(i.t)?new Date(i.t).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):""}</span>
+      ${isHttps(i.url)?`<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">Unduh</a>`:""}</div>
+  </article>`).join("");
+}
+$("#loader").innerHTML=LOADERS.map(l=>`<option>${l}</option>`).join("");
+$("#loader").value="Semua loader";
+$("#form [name=loader]").innerHTML=LOADERS.slice(0,5).map(l=>`<option>${l}</option>`).join("");
+$("#types").innerHTML=[["all","Semua"],["shader","Shader"],["mod","Mod"]].map(([v,l])=>`<button class="chip" data-t="${v}" aria-pressed="${v==="all"}">${l}</button>`).join("");
+$("#types").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;type=b.dataset.t;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()};
+["#q","#loader","#sort"].forEach(s=>$(s).addEventListener("input",render));
+
+const dlg=$("#dlg");
+function adminMode(){$("#open").hidden=location.hash!=="#admin"}
+adminMode();addEventListener("hashchange",adminMode);
+$("#open").onclick=()=>{$("#err").textContent="";$("#outwrap").hidden=true;dlg.showModal()};
+$("#cancel").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();const f=new FormData(e.target),v=k=>String(f.get(k)||"").trim();
+  for(const k of ["name","mc","author","desc","url"])if(!v(k)){$("#err").textContent="Isi semua kolom yang wajib.";return}
+  if(!isHttps(v("url"))||(v("img")&&!isHttps(v("img")))){$("#err").textContent="Tautan harus diawali https://.";return}
+  const it={name:v("name"),type:v("type"),loader:v("loader"),mc:v("mc"),author:v("author"),desc:v("desc"),url:v("url"),img:v("img"),t:new Date().toISOString().slice(0,10)};
+  extra.push(it);render();
+  const line=JSON.stringify(it)+",";
+  $("#out").value=line;$("#outwrap").hidden=false;$("#err").textContent="";
+  (navigator.clipboard?navigator.clipboard.writeText(line):Promise.reject()).then(()=>toast("Baris disalin")).catch(()=>{$("#out").select();toast("Salin baris di kolom bawah")});
+});
+render();
+</script>
+</body>
+</html>
